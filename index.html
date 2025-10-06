@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JoyWork - Nơi Văn Hóa Thật Được Nhìn Thấy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #f97316;
+            --dark-bg: #0f0f0f;
+            --dark-secondary: #1a1a1a;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark-bg);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-50);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 64px;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-secondary) 100%);
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero .highlight {
+            color: var(--primary-orange);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray-300);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary-orange);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray-400);
+            margin-top: 8px;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1280px;
+            margin: 40px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 300px 1fr 340px;
+            gap: 24px;
+        }
+
+        .sidebar-left {
+            position: sticky;
+            top: 88px;
+            height: fit-content;
+        }
+
+        .sidebar-right {
+            position: sticky;
+            top: 88px;
+            height: fit-content;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--gray-900);
+        }
+
+        /* Trust Galaxy */
+        .galaxy-container {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 12px;
+            padding: 32px;
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            cursor: grab;
+        }
+
+        .galaxy-container:active {
+            cursor: grabbing;
+        }
+
+        .galaxy-canvas {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+        }
+
+        .planet:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 30px rgba(249, 115, 22, 0.8);
+        }
+
+        .planet-large {
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+        }
+
+        .planet-medium {
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+        }
+
+        .planet-small {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+
+        .galaxy-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+        }
+
+        .galaxy-info h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .galaxy-info p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Feed */
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .post-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .post-company-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .post-company-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .post-company-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+            cursor: pointer;
+        }
+
+        .post-company-info h4:hover {
+            color: var(--primary-orange);
+        }
+
+        .post-meta {
+            font-size: 13px;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--primary-orange);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .post-content {
+            padding: 0 20px 20px;
+        }
+
+        .post-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--gray-700);
+            margin-bottom: 16px;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 400px;
+            background: var(--gray-100);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            height: 100%;
+        }
+
+        .post-image-item {
+            background: linear-gradient(135deg, var(--gray-200) 0%, var(--gray-300) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .post-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .tag.primary {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--primary-orange);
+        }
+
+        .post-actions {
+            padding: 12px 20px;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 24px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-600);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover {
+            color: var(--primary-orange);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: auto;
+        }
+
+        .modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--gray-100);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--gray-600);
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--gray-200);
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        /* Company Profile */
+        .profile-cover {
+            height: 200px;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-secondary) 100%);
+            position: relative;
+        }
+
+        .profile-main {
+            padding: 0 32px 32px;
+            margin-top: -60px;
+            position: relative;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .profile-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            background: white;
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 48px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .profile-info {
+            flex: 1;
+            padding-top: 60px;
+        }
+
+        .profile-info h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .profile-tagline {
+            color: var(--gray-600);
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .profile-tabs {
+            display: flex;
+            gap: 32px;
+            border-bottom: 2px solid var(--gray-200);
+            margin-bottom: 32px;
+        }
+
+        .tab {
+            padding: 12px 0;
+            cursor: pointer;
+            color: var(--gray-600);
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: var(--primary-orange);
+            border-bottom-color: var(--primary-orange);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Blog Stories */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .blog-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+        }
+
+        .blog-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary-orange);
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-category {
+            font-size: 12px;
+            color: var(--primary-orange);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .blog-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--gray-900);
+        }
+
+        .blog-excerpt {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        /* JoyFit Test */
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .test-progress {
+            margin-bottom: 32px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-orange) 0%, #fb923c 100%);
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: var(--gray-600);
+            text-align: center;
+        }
+
+        .question-card {
+            background: var(--gray-50);
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .question-number {
+            font-size: 14px;
+            color: var(--primary-orange);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 16px 20px;
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            border-color: var(--primary-orange);
+            background: rgba(249, 115, 22, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--primary-orange);
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--primary-orange);
+        }
+
+        /* Results */
+        .results-container {
+            text-align: center;
+        }
+
+        .results-score {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--primary-orange);
+            margin: 32px 0;
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .match-card {
+            background: var(--gray-50);
+            padding: 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .match-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .match-score {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary-orange);
+            margin-bottom: 8px;
+        }
+
+        .match-name {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .match-industry {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        /* Blog Detail */
+        .blog-detail {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .blog-detail-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+
+        .blog-detail-content {
+            line-height: 1.8;
+            color: var(--gray-700);
+        }
+
+        .blog-detail-content h3 {
+            font-size: 24px;
+            margin: 32px 0 16px;
+            color: var(--gray-900);
+        }
+
+        .blog-detail-content p {
+            margin-bottom: 16px;
+        }
+
+        .blog-detail-content strong {
+            color: var(--gray-900);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-left, .sidebar-right {
+                position: static;
+            }
+
+            .blog-grid, .matches-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-info {
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <div class="logo-icon">J</div>
+                <span>JoyWork</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a onclick="scrollToFeed()">Khám phá</a></li>
+                <li><a onclick="scrollToGalaxy()">Trust Galaxy</a></li>
+                <li><a onclick="openJoyFit()">JoyFit Test</a></li>
+                <li><a onclick="openJoyAudit()">JoyAudit</a></li>
+                <li><a>Bảng xếp hạng</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-secondary">Đăng nhập</a>
+                <a href="#" class="btn btn-primary">Đăng ký miễn phí</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Nơi Văn Hóa <span class="highlight">Thật</span><br>Được Nhìn Thấy</h1>
+        <p>Hệ sinh thái niềm tin doanh nghiệp đầu tiên tại Việt Nam. Kết nối ứng viên với những công ty tử tế, xây dựng môi trường làm việc hạnh phúc và hiệu quả.</p>
+        <div>
+            <button class="btn btn-primary" style="font-size: 16px; padding: 14px 32px;" onclick="openJoyFit()">Làm JoyFit Test ngay</button>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">248</div>
+                <div class="stat-label">Doanh nghiệp được xác thực</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">12.5K</div>
+                <div class="stat-label">Ứng viên tin tưởng</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">92%</div>
+                <div class="stat-label">Độ chính xác culture fit</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <aside class="sidebar-left">
+            <div class="card">
+                <div class="card-header">🎯 Danh mục ngành</div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button class="btn btn-secondary" style="justify-content: flex-start; width: 100%;">Tất cả ngành</button>
+                    <button class="btn btn-secondary" style="justify-content: flex-start; width: 100%;">Công nghệ</button>
+                    <button class="btn btn-secondary" style="justify-content: flex-start; width: 100%;">E-commerce</button>
+                    <button class="btn btn-secondary" style="justify-content: flex-start; width: 100%;">Fintech</button>
+                    <button class="btn btn-secondary" style="justify-content: flex-start; width: 100%;">Giáo dục</button>
+                    <button class="btn btn-secondary" style="justify-content: flex-start; width: 100%;">Sản xuất</button>
+                </div>
+            </div>
+
+            <div class="card" id="galaxySection" style="cursor: pointer;" onclick="openGalaxyModal()">
+                <div class="card-header">🌌 Trust Galaxy</div>
+                <div class="galaxy-container">
+                    <div class="galaxy-canvas" id="galaxyPreview"></div>
+                    <div class="galaxy-info">
+                        <h3>Trust Galaxy</h3>
+                        <p>Khám phá vũ trụ niềm tin doanh nghiệp</p>
+                        <button class="btn btn-primary" style="margin-top: 12px;">Khám phá ngay →</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="feed" id="mainFeed">
+            <!-- Posts will be here -->
+        </main>
+
+        <aside class="sidebar-right">
+            <div class="card">
+                <div class="card-header">🏆 Top JoyScore</div>
+                <div id="rankingsList"></div>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%); color: white;">
+                <h3 style="margin-bottom: 12px;">🎯 Làm JoyFit Test</h3>
+                <p style="font-size: 14px; opacity: 0.9; margin-bottom: 20px;">Tìm công ty phù hợp 100% với giá trị của bạn chỉ trong 5 phút</p>
+                <button class="btn" style="background: white; color: var(--primary-orange); width: 100%;" onclick="openJoyFit()">Bắt đầu ngay</button>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white;">
+                <h3 style="margin-bottom: 12px; color: white;">🏆 Dành cho Doanh nghiệp</h3>
+                <p style="font-size: 14px; opacity: 0.9; margin-bottom: 20px;">Bạn là HR/CEO? Kiểm định văn hóa với JoyAudit để có JoyScore</p>
+                <button class="btn" style="background: var(--primary-orange); color: white; width: 100%;" onclick="openJoyAudit()">Tìm hiểu JoyAudit</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Company Profile Modal -->
+    <div class="modal" id="companyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalCompanyName">Company Profile</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-cover"></div>
+                <div class="profile-main">
+                    <div class="profile-header">
+                        <div class="profile-logo" id="profileLogo">F</div>
+                        <div class="profile-info">
+                            <h2 id="profileName">Company Name</h2>
+                            <p class="profile-tagline" id="profileTagline">Company tagline</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-tabs">
+                        <div class="tab active" onclick="switchTab(0)">Tổng quan</div>
+                        <div class="tab" onclick="switchTab(1)">Culture Blog</div>
+                        <div class="tab" onclick="switchTab(2)">Phúc lợi</div>
+                        <div class="tab" onclick="switchTab(3)">Tuyển dụng</div>
+                    </div>
+
+                    <!-- Tab 0: Overview -->
+                    <div class="tab-content active" id="tab0">
+                        <div class="card">
+                            <div class="card-header">JoyScore & Metrics</div>
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; margin-bottom: 24px;">
+                                <div>
+                                    <div style="font-size: 36px; font-weight: 800; color: var(--primary-orange);" id="profileScore">96</div>
+                                    <div style="font-size: 12px; color: var(--gray-500);">JoyScore</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 36px; font-weight: 800; color: var(--primary-orange);" id="profileEmployees">15K+</div>
+                                    <div style="font-size: 12px; color: var(--gray-500);">Nhân viên</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 36px; font-weight: 800; color: var(--primary-orange);">98%</div>
+                                    <div style="font-size: 12px; color: var(--gray-500);">Hài lòng</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 36px; font-weight: 800; color: var(--primary-orange);">4.2</div>
+                                    <div style="font-size: 12px; color: var(--gray-500);">Năm gắn bó TB</div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: var(--gray-50); padding: 20px; border-radius: 12px; margin-bottom: 16px;">
+                                <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--gray-900);">🎯 Tại sao JoyScore lại cao đến vậy?</h4>
+                                <p style="color: var(--gray-700); line-height: 1.8; margin-bottom: 16px;">
+                                    Không phải ngẫu nhiên chúng tôi đạt 96/100 điểm. Đây là kết quả của một hệ thống văn hóa được xây dựng bài bản trong 15 năm, với những cam kết CỤ THỂ và đo lường được:
+                                </p>
+                                
+                                <div style="display: grid; gap: 12px;">
+                                    <div style="display: flex; gap: 12px; padding: 12px; background: white; border-radius: 8px;">
+                                        <div style="font-size: 24px;">💰</div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 700; margin-bottom: 4px;">Lương bình quân cao hơn thị trường 30%</div>
+                                            <div style="font-size: 14px; color: var(--gray-600);">Review lương 2 lần/năm (tháng 6 & 12). Năm 2024, 87% nhân viên được tăng lương, mức tăng bình quân 18%. Thưởng performance lên đến 6 tháng lương cho top performers.</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: flex; gap: 12px; padding: 12px; background: white; border-radius: 8px;">
+                                        <div style="font-size: 24px;">📚</div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 700; margin-bottom: 4px;">50 tỷ đồng/năm đầu tư đào tạo</div>
+                                            <div style="font-size: 14px; color: var(--gray-600);">Mỗi nhân viên có ngân sách 20 triệu/năm cho đào tạo. 100% được tham gia ít nhất 3 khóa học/năm. Sponsor 100% cho chứng chỉ quốc tế (AWS, Azure, Google Cloud). Có riêng FPT University với 200+ khóa học nội bộ.</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: flex; gap: 12px; padding: 12px; background: white; border-radius: 8px;">
+                                        <div style="font-size: 24px;">🚀</div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 700; margin-bottom: 4px;">Thăng tiến dựa 100% trên năng lực</div>
+                                            <div style="font-size: 14px; color: var(--gray-600);">Thời gian TB từ Junior → Senior: 2.5 năm (thị trường: 4 năm). 45% quản lý dưới 30 tuổi. Không cần "biết người" để thăng tiến - chỉ cần prove được năng lực qua dự án thực tế.</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: flex; gap: 12px; padding: 12px; background: white; border-radius: 8px;">
+                                        <div style="font-size: 24px;">⚖️</div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 700; margin-bottom: 4px;">Work-life balance THỰC SỰ</div>
+                                            <div style="font-size: 14px; color: var(--gray-600);">Không overtime văn hóa! 92% nhân viên về đúng 5:30 PM. Flexible working: WFH 2 ngày/tuần. 18 ngày phép/năm (cao hơn luật lao động). Email sau 6 PM & cuối tuần = KHÔNG được khuyến khích.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(249, 115, 22, 0.05); border-left: 4px solid var(--primary-orange); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+                                <div style="font-weight: 700; margin-bottom: 8px; color: var(--gray-900);">💬 Nhân viên thực tế nói gì?</div>
+                                <div style="font-size: 14px; color: var(--gray-700); line-height: 1.6; font-style: italic; margin-bottom: 8px;">
+                                    "Tôi từng làm ở 3 công ty trước khi đến FPT. Đây là nơi đầu tiên tôi cảm thấy được TÔN TRỌNG thực sự. Manager lắng nghe ý kiến junior, quyết định dựa trên logic chứ không phải chức vụ."
+                                </div>
+                                <div style="font-size: 13px; color: var(--gray-500);">— Trung Kiên, Tech Lead (3 năm tại FPT)</div>
+                            </div>
+                            
+                            <div style="background: rgba(249, 115, 22, 0.05); border-left: 4px solid var(--primary-orange); padding: 16px; border-radius: 8px;">
+                                <div style="font-weight: 700; margin-bottom: 8px; color: var(--gray-900);">💬 Testimonial khác</div>
+                                <div style="font-size: 14px; color: var(--gray-700); line-height: 1.6; font-style: italic; margin-bottom: 8px;">
+                                    "Công ty cam kết đào tạo và thực hiện đúng. Năm đầu tiên tôi được đi 2 khóa AWS, 1 khóa Leadership, và onsite Singapore 1 tháng. Tất cả 100% do công ty chi trả. Không phải 'nợ' hay ký cam kết gì cả."
+                                </div>
+                                <div style="font-size: 13px; color: var(--gray-500);">— Minh Anh, Senior Engineer (2 năm tại FPT)</div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">6 Trụ cột văn hóa - Chi tiết & Evidence</div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                                <div style="background: var(--gray-50); padding: 20px; border-radius: 12px;">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                        <div style="font-size: 32px; font-weight: 800; color: var(--primary-orange);">98</div>
+                                        <div style="font-size: 15px; color: var(--gray-700); font-weight: 700;">Lãnh đạo tử tế</div>
+                                    </div>
+                                    <div style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">
+                                        <strong>Evidence:</strong> 98% nhân viên tin tưởng quản lý trực tiếp. 95% đồng ý "Manager tôi quan tâm đến sự phát triển của tôi". 1-1 meeting định kỳ 2 tuần/lần. Zero tolerance với toxic leaders.
+                                    </div>
+                                </div>
+                                
+                                <div style="background: var(--gray-50); padding: 20px; border-radius: 12px;">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                        <div style="font-size: 32px; font-weight: 800; color: var(--primary-orange);">96</div>
+                                        <div style="font-size: 15px; color: var(--gray-700); font-weight: 700;">Con người gắn kết</div>
+                                    </div>
+                                    <div style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">
+                                        <strong>Evidence:</strong> 94% cảm thấy "belong" với team. Turnover rate chỉ 8%/năm (thị trường IT: 25%). Team building 4 lần/năm (toàn công ty chi trả). Slack channels sôi động 24/7.
+                                    </div>
+                                </div>
+                                
+                                <div style="background: var(--gray-50); padding: 20px; border-radius: 12px;">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                        <div style="font-size: 32px; font-weight: 800; color: var(--primary-orange);">95</div>
+                                        <div style="font-size: 15px; color: var(--gray-700); font-weight: 700;">Kỷ luật & hiệu suất</div>
+                                    </div>
+                                    <div style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">
+                                        <strong>Evidence:</strong> 97% projects deliver đúng deadline. OKRs minh bạch cho mọi level. Performance review 360 độ (peer, manager, subordinate). Bonus trực tiếp link với KPI.
+                                    </div>
+                                </div>
+                                
+                                <div style="background: var(--gray-50); padding: 20px; border-radius: 12px;">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                        <div style="font-size: 32px; font-weight: 800; color: var(--primary-orange);">97</div>
+                                        <div style="font-size: 15px; color: var(--gray-700); font-weight: 700;">Học hỏi & phát triển</div>
+                                    </div>
+                                    <div style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">
+                                        <strong>Evidence:</strong> 100% nhân viên tham gia ít nhất 3 training/năm. 456 certifications đạt được năm 2024. Thư viện 5000+ sách kỹ thuật. Tech talk mỗi thứ 6. Mentor program 1-1 cho 100% juniors.
+                                    </div>
+                                </div>
+                                
+                                <div style="background: var(--gray-50); padding: 20px; border-radius: 12px;">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                        <div style="font-size: 32px; font-weight: 800; color: var(--primary-orange);">94</div>
+                                        <div style="font-size: 15px; color: var(--gray-700); font-weight: 700;">Khách hàng trung tâm</div>
+                                    </div>
+                                    <div style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">
+                                        <strong>Evidence:</strong> NPS score 87 (excellent). 92% projects được clients rate 4.5+/5. Retention rate 95% (clients quay lại). Customer feedback được review trong mọi sprint.
+                                    </div>
+                                </div>
+                                
+                                <div style="background: var(--gray-50); padding: 20px; border-radius: 12px;">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                        <div style="font-size: 32px; font-weight: 800; color: var(--primary-orange);">96</div>
+                                        <div style="font-size: 15px; color: var(--gray-700); font-weight: 700;">Trách nhiệm xã hội</div>
+                                    </div>
+                                    <div style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">
+                                        <strong>Evidence:</strong> 3% revenue cho CSR (200 tỷ/năm). 1500 học bổng đã trao. 100% nhân viên có 2 ngày/năm cho volunteer có lương. Carbon neutral từ 2023. 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px solid #3b82f6;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 32px; margin-bottom: 12px;">🎁</div>
+                                <h3 style="font-size: 20px; font-weight: 800; color: var(--gray-900); margin-bottom: 12px;">Tại sao 98% nhân viên hài lòng?</h3>
+                                <div style="font-size: 15px; color: var(--gray-700); line-height: 1.8; max-width: 600px; margin: 0 auto;">
+                                    Vì mỗi con số, mỗi cam kết ở trên đều là THỰC TẾ, không phải marketing. Chúng tôi được kiểm định bởi JoyAudit độc lập 2 lần/năm. 15,000+ nhân viên không thể cùng "diễn kịch" được.
+                                    <br><br>
+                                    <strong>Đến FPT không chỉ để làm việc. Đến để phát triển sự nghiệp, xây dựng kỹ năng, và trở thành phiên bản tốt nhất của chính mình.</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Culture Blog -->
+                    <div class="tab-content" id="tab1">
+                        <div class="blog-grid" id="blogGrid"></div>
+                    </div>
+
+                    <!-- Tab 2: Benefits -->
+                    <div class="tab-content" id="tab2">
+                        <div class="card">
+                            <div class="card-header">Phúc lợi & Đãi ngộ</div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                                <div style="padding: 16px; background: var(--gray-50); border-radius: 12px;">
+                                    <div style="font-size: 24px; margin-bottom: 8px;">💰</div>
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Lương thưởng</div>
+                                    <div style="font-size: 14px; color: var(--gray-600);">Mức lương cạnh tranh, review 2 lần/năm, thưởng theo hiệu suất</div>
+                                </div>
+                                <div style="padding: 16px; background: var(--gray-50); border-radius: 12px;">
+                                    <div style="font-size: 24px; margin-bottom: 8px;">🏥</div>
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Bảo hiểm cao cấp</div>
+                                    <div style="font-size: 14px; color: var(--gray-600);">BHSK cho cả gia đình, khám tại bệnh viện tư nhân</div>
+                                </div>
+                                <div style="padding: 16px; background: var(--gray-50); border-radius: 12px;">
+                                    <div style="font-size: 24px; margin-bottom: 8px;">🌴</div>
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Nghỉ phép linh hoạt</div>
+                                    <div style="font-size: 14px; color: var(--gray-600);">18 ngày phép năm + 5 ngày nghỉ bệnh có lương</div>
+                                </div>
+                                <div style="padding: 16px; background: var(--gray-50); border-radius: 12px;">
+                                    <div style="font-size: 24px; margin-bottom: 8px;">📚</div>
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Đào tạo & phát triển</div>
+                                    <div style="font-size: 14px; color: var(--gray-600);">Ngân sách đào tạo 20tr/năm, khóa học quốc tế</div>
+                                </div>
+                                <div style="padding: 16px; background: var(--gray-50); border-radius: 12px;">
+                                    <div style="font-size: 24px; margin-bottom: 8px;">🌍</div>
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Cơ hội quốc tế</div>
+                                    <div style="font-size: 14px; color: var(--gray-600);">Làm việc với dự án toàn cầu, cơ hội onsite nước ngoài</div>
+                                </div>
+                                <div style="padding: 16px; background: var(--gray-50); border-radius: 12px;">
+                                    <div style="font-size: 24px; margin-bottom: 8px;">🎮</div>
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Work-life balance</div>
+                                    <div style="font-size: 14px; color: var(--gray-600);">Phòng gym, game, massage, team building định kỳ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Jobs -->
+                    <div class="tab-content" id="tab3">
+                        <div class="card">
+                            <div class="card-header">24 vị trí đang tuyển</div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: 12px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--primary-orange)'" onmouseout="this.style.borderColor='var(--gray-200)'">
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Senior Backend Engineer</div>
+                                    <div style="font-size: 14px; color: var(--gray-600); margin-bottom: 8px;">Java, Spring Boot, Microservices</div>
+                                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                        <span class="tag">Remote OK</span>
+                                        <span class="tag">$2000-3500</span>
+                                        <span class="tag primary">Match: 92%</span>
+                                    </div>
+                                </div>
+                                <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: 12px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--primary-orange)'" onmouseout="this.style.borderColor='var(--gray-200)'">
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Product Designer</div>
+                                    <div style="font-size: 14px; color: var(--gray-600); margin-bottom: 8px;">Figma, User Research, Design System</div>
+                                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                        <span class="tag">Hà Nội</span>
+                                        <span class="tag">$1500-2500</span>
+                                        <span class="tag primary">Match: 88%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JoyFit Test Modal -->
+    <div class="modal" id="joyFitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎯 JoyFit Test - Tìm công ty phù hợp với bạn</h3>
+                <button class="modal-close" onclick="closeJoyFit()">✕</button>
+            </div>
+            <div class="modal-body" style="padding: 32px;">
+                <div class="test-container" id="testContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog Detail Modal -->
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="blogTitle">Blog Detail</h3>
+                <button class="modal-close" onclick="closeBlog()">✕</button>
+            </div>
+            <div class="modal-body" style="padding: 32px;">
+                <div class="blog-detail" id="blogContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JoyAudit Modal -->
+    <div class="modal" id="joyAuditModal">
+        <div class="modal-content" style="max-width: 1200px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%); color: white; border: none;">
+                <div>
+                    <h3 style="color: white; margin-bottom: 4px;">🏆 JoyAudit - Hệ thống Kiểm định Văn hóa Doanh nghiệp</h3>
+                    <p style="font-size: 14px; color: rgba(255,255,255,0.9); margin: 0;">Đo lường văn hóa bằng dữ liệu thật, cảm xúc thật, hành vi thật</p>
+                </div>
+                <button class="modal-close" onclick="closeJoyAudit()" style="background: rgba(255,255,255,0.2); color: white;">✕</button>
+            </div>
+            <div class="modal-body" style="padding: 48px 32px;">
+                <!-- Hero Section -->
+                <div style="text-align: center; margin-bottom: 64px;">
+                    <h2 style="font-size: 36px; font-weight: 800; color: var(--gray-900); margin-bottom: 16px;">
+                        Làm thế nào để có được <span style="color: var(--primary-orange);">JoyScore</span>?
+                    </h2>
+                    <p style="font-size: 18px; color: var(--gray-600); max-width: 700px; margin: 0 auto;">
+                        JoyAudit không phải để "chấm điểm cho đẹp", mà để đo lường mức độ trưởng thành văn hóa & quản trị doanh nghiệp — một cách khoa học và minh bạch.
+                    </p>
+                </div>
+
+                <!-- 6 Pillars -->
+                <div style="margin-bottom: 64px;">
+                    <h3 style="font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 32px;">
+                        🧩 6 Trụ cột Văn hóa được Kiểm định
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                        <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px solid #3b82f6; padding: 24px; border-radius: 12px;">
+                            <div style="font-size: 32px; margin-bottom: 12px;">👔</div>
+                            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900);">Lãnh đạo tử tế</h4>
+                            <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Lãnh đạo có tạo niềm tin và truyền cảm hứng? NPS lãnh đạo, điểm tin cậy 360°, fairness index.</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 2px solid #f59e0b; padding: 24px; border-radius: 12px;">
+                            <div style="font-size: 32px; margin-bottom: 12px;">🤝</div>
+                            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900);">Con người gắn kết</h4>
+                            <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Nhân viên có cảm thấy thuộc về & được lắng nghe? eNPS, belonging index, tần suất 1-on-1.</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border: 2px solid #ec4899; padding: 24px; border-radius: 12px;">
+                            <div style="font-size: 32px; margin-bottom: 12px;">⚡</div>
+                            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900);">Kỷ luật & Hiệu suất</h4>
+                            <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Vận hành hiệu quả, minh bạch mục tiêu? Tỷ lệ hoàn thành OKRs, clarity index.</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #10b981; padding: 24px; border-radius: 12px;">
+                            <div style="font-size: 32px; margin-bottom: 12px;">📚</div>
+                            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900);">Học hỏi & Phát triển</h4>
+                            <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Cơ hội học tập, thăng tiến công bằng? Training hours/employee, growth perception.</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border: 2px solid #8b5cf6; padding: 24px; border-radius: 12px;">
+                            <div style="font-size: 32px; margin-bottom: 12px;">🎯</div>
+                            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900);">Tập trung khách hàng</h4>
+                            <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Thật sự lắng nghe & cải tiến theo feedback? CES/NPS, VOC frequency, customer-led KPIs.</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border: 2px solid #ef4444; padding: 24px; border-radius: 12px;">
+                            <div style="font-size: 32px; margin-bottom: 12px;">🌱</div>
+                            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900);">Trách nhiệm xã hội</h4>
+                            <p style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">Đóng góp cho cộng đồng & môi trường? ESG impact, CSR participation, brand trust.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div style="margin-bottom: 64px;">
+                    <h3 style="font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 16px;">
+                        🔍 Quy trình Kiểm định 5 Giai đoạn (8 tuần)
+                    </h3>
+                    <p style="text-align: center; color: var(--gray-600); margin-bottom: 40px;">
+                        Một hành trình chuyên nghiệp, khoa học và minh bạch
+                    </p>
+                    
+                    <div style="position: relative;">
+                        <!-- Timeline line -->
+                        <div style="position: absolute; left: 30px; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--primary-orange) 0%, #fb923c 100%);"></div>
+                        
+                        <!-- Phase 1 -->
+                        <div style="display: flex; gap: 24px; margin-bottom: 32px; position: relative;">
+                            <div style="width: 60px; height: 60px; background: white; border: 4px solid var(--primary-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: var(--primary-orange); flex-shrink: 0; z-index: 1;">1</div>
+                            <div style="flex: 1; background: var(--gray-50); padding: 24px; border-radius: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                    <h4 style="font-size: 18px; font-weight: 700; color: var(--gray-900);">Đăng ký & Chuẩn bị</h4>
+                                    <span style="background: var(--primary-orange); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Tuần 0-1</span>
+                                </div>
+                                <ul style="color: var(--gray-700); font-size: 14px; line-height: 1.8; margin: 0; padding-left: 20px;">
+                                    <li>Doanh nghiệp chọn gói JoyAudit (Lite hoặc Full)</li>
+                                    <li>Ký thỏa thuận bảo mật (NDA) - 100% ẩn danh cho nhân viên</li>
+                                    <li>JoyWork tạo dashboard riêng trên portal</li>
+                                    <li>Chuẩn bị danh sách nhân viên và dữ liệu quản trị</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div style="display: flex; gap: 24px; margin-bottom: 32px; position: relative;">
+                            <div style="width: 60px; height: 60px; background: white; border: 4px solid var(--primary-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: var(--primary-orange); flex-shrink: 0; z-index: 1;">2</div>
+                            <div style="flex: 1; background: var(--gray-50); padding: 24px; border-radius: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                    <h4 style="font-size: 18px; font-weight: 700; color: var(--gray-900);">Thu thập Dữ liệu</h4>
+                                    <span style="background: var(--primary-orange); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Tuần 2-3</span>
+                                </div>
+                                <p style="font-size: 14px; color: var(--gray-700); margin-bottom: 16px;">3 luồng dữ liệu được thu thập song song:</p>
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px;">
+                                    <div style="background: white; padding: 16px; border-radius: 8px; text-align: center; border: 2px solid var(--primary-orange);">
+                                        <div style="font-size: 28px; font-weight: 800; color: var(--primary-orange); margin-bottom: 4px;">60%</div>
+                                        <div style="font-size: 12px; color: var(--gray-600); font-weight: 600;">Survey nội bộ</div>
+                                        <div style="font-size: 11px; color: var(--gray-500); margin-top: 4px;">40 câu hỏi + 5 câu mở</div>
+                                    </div>
+                                    <div style="background: white; padding: 16px; border-radius: 8px; text-align: center; border: 2px solid #fbbf24);">
+                                        <div style="font-size: 28px; font-weight: 800; color: #f59e0b; margin-bottom: 4px;">25%</div>
+                                        <div style="font-size: 12px; color: var(--gray-600); font-weight: 600;">Dữ liệu quản trị</div>
+                                        <div style="font-size: 11px; color: var(--gray-500); margin-top: 4px;">OKRs, HR, CSR data</div>
+                                    </div>
+                                    <div style="background: white; padding: 16px; border-radius: 8px; text-align: center; border: 2px solid #60a5fa;">
+                                        <div style="font-size: 28px; font-weight: 800; color: #3b82f6; margin-bottom: 4px;">15%</div>
+                                        <div style="font-size: 12px; color: var(--gray-600); font-weight: 600;">Feedback bên ngoài</div>
+                                        <div style="font-size: 11px; color: var(--gray-500); margin-top: 4px;">Đối tác, ứng viên</div>
+                                    </div>
+                                </div>
+                                <div style="background: rgba(249, 115, 22, 0.1); padding: 12px; border-radius: 8px; font-size: 13px; color: var(--gray-700);">
+                                    ⚠️ <strong>Yêu cầu:</strong> Tỷ lệ tham gia survey tối thiểu 70% để đảm bảo độ tin cậy
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div style="display: flex; gap: 24px; margin-bottom: 32px; position: relative;">
+                            <div style="width: 60px; height: 60px; background: white; border: 4px solid var(--primary-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: var(--primary-orange); flex-shrink: 0; z-index: 1;">3</div>
+                            <div style="flex: 1; background: var(--gray-50); padding: 24px; border-radius: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                    <h4 style="font-size: 18px; font-weight: 700; color: var(--gray-900);">Phân tích & Đối chiếu</h4>
+                                    <span style="background: var(--primary-orange); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Tuần 4-5</span>
+                                </div>
+                                <ul style="color: var(--gray-700); font-size: 14px; line-height: 1.8; margin: 0; padding-left: 20px;">
+                                    <li>Sử dụng <strong>JoyScore Matrix</strong> chấm điểm 100 điểm tổng</li>
+                                    <li>Phân tích theo từng trụ cột (6 pillars)</li>
+                                    <li>Đo lệch giữa "lãnh đạo nói" vs "nhân viên cảm nhận"</li>
+                                    <li>AI/ML phát hiện từ khóa cảm xúc & bias trong câu trả lời</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div style="display: flex; gap: 24px; margin-bottom: 32px; position: relative;">
+                            <div style="width: 60px; height: 60px; background: white; border: 4px solid var(--primary-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: var(--primary-orange); flex-shrink: 0; z-index: 1;">4</div>
+                            <div style="flex: 1; background: var(--gray-50); padding: 24px; border-radius: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                    <h4 style="font-size: 18px; font-weight: 700; color: var(--gray-900);">Phỏng vấn Định tính</h4>
+                                    <span style="background: var(--primary-orange); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Tuần 6</span>
+                                </div>
+                                <ul style="color: var(--gray-700); font-size: 14px; line-height: 1.8; margin: 0; padding-left: 20px;">
+                                    <li>2 buổi Focus Group với JoyAudit Team chuyên nghiệp</li>
+                                    <li>1 buổi với lãnh đạo cấp cao (90 phút)</li>
+                                    <li>1 buổi với nhóm nhân viên đại diện - 100% ẩn danh (90 phút)</li>
+                                    <li>Ghi nhận insight & Culture Moments thật từ câu chuyện người trong cuộc</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Phase 5 -->
+                        <div style="display: flex; gap: 24px; position: relative;">
+                            <div style="width: 60px; height: 60px; background: white; border: 4px solid var(--primary-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: var(--primary-orange); flex-shrink: 0; z-index: 1;">5</div>
+                            <div style="flex: 1; background: var(--gray-50); padding: 24px; border-radius: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                    <h4 style="font-size: 18px; font-weight: 700; color: var(--gray-900);">Báo cáo & Xác nhận</h4>
+                                    <span style="background: var(--primary-orange); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Tuần 7-8</span>
+                                </div>
+                                <p style="font-size: 14px; color: var(--gray-700); margin-bottom: 12px;">Doanh nghiệp nhận <strong>Báo cáo JoyAudit</strong> (30-40 trang) gồm:</p>
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                                    <div style="background: white; padding: 12px; border-radius: 8px; font-size: 13px;">
+                                        ✅ Điểm tổng JoyScore (0-100)
+                                    </div>
+                                    <div style="background: white; padding: 12px; border-radius: 8px; font-size: 13px;">
+                                        ✅ Điểm từng trụ cột & benchmark
+                                    </div>
+                                    <div style="background: white; padding: 12px; border-radius: 8px; font-size: 13px;">
+                                        ✅ Culture Health Map
+                                    </div>
+                                    <div style="background: white; padding: 12px; border-radius: 8px; font-size: 13px;">
+                                        ✅ Top 3 mạnh & 3 cần cải thiện
+                                    </div>
+                                    <div style="background: white; padding: 12px; border-radius: 8px; font-size: 13px; grid-column: span 2;">
+                                        ✅ Gợi ý hành động 90 ngày kèm roadmap cải thiện
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certification Levels -->
+                <div style="margin-bottom: 64px;">
+                    <h3 style="font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 32px;">
+                        🏆 Cấp độ Chứng nhận
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                        <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde047 100%); border: 3px solid #eab308; padding: 28px; border-radius: 16px; text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 12px;">🥇</div>
+                            <h4 style="font-size: 20px; font-weight: 800; margin-bottom: 8px; color: var(--gray-900);">Gold Certified</h4>
+                            <div style="font-size: 32px; font-weight: 800; color: #a16207; margin-bottom: 12px;">≥ 85</div>
+                            <p style="font-size: 13px; color: var(--gray-700); line-height: 1.6; margin-bottom: 16px;">Văn hóa xuất sắc & bền vững. Đây là doanh nghiệp mẫu mực.</p>
+                            <div style="background: rgba(0,0,0,0.1); padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 600;">
+                                Cập nhật: 12 tháng/lần
+                            </div>
+                        </div>
+                        
+                        <div style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border: 3px solid #818cf8; padding: 28px; border-radius: 16px; text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 12px;">🥈</div>
+                            <h4 style="font-size: 20px; font-weight: 800; margin-bottom: 8px; color: var(--gray-900);">Silver Certified</h4>
+                            <div style="font-size: 32px; font-weight: 800; color: #4338ca; margin-bottom: 12px;">70-84</div>
+                            <p style="font-size: 13px; color: var(--gray-700); line-height: 1.6; margin-bottom: 16px;">Văn hóa lành mạnh, đang phát triển tốt.</p>
+                            <div style="background: rgba(0,0,0,0.1); padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 600;">
+                                Cập nhật: 6 tháng/lần
+                            </div>
+                        </div>
+                        
+                        <div style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border: 3px solid #f87171; padding: 28px; border-radius: 16px; text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 12px;">📋</div>
+                            <h4 style="font-size: 20px; font-weight: 800; margin-bottom: 8px; color: var(--gray-900);">Under Review</h4>
+                            <div style="font-size: 32px; font-weight: 800; color: #b91c1c; margin-bottom: 12px;">&lt; 70</div>
+                            <p style="font-size: 13px; color: var(--gray-700); line-height: 1.6; margin-bottom: 16px;">Cần cải thiện hoặc đang tái cấu trúc văn hóa.</p>
+                            <div style="background: rgba(0,0,0,0.1); padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 600;">
+                                Theo dõi: 3 tháng/lần
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #10b981; padding: 24px; border-radius: 12px; margin-top: 24px; text-align: center;">
+                        <p style="font-size: 15px; color: var(--gray-700); line-height: 1.8; margin: 0;">
+                            <strong>🎖️ Chứng nhận "Verified by JoyWork"</strong> chỉ được cấp cho doanh nghiệp đạt JoyScore ≥ 70<br>
+                            Badge có thể gắn trên JoyProfile, website, và mọi tài liệu tuyển dụng
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pricing -->
+                <div style="margin-bottom: 48px;">
+                    <h3 style="font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 32px;">
+                        💰 Gói Kiểm định
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;">
+                        <div style="background: white; border: 2px solid var(--gray-200); padding: 32px; border-radius: 16px;">
+                            <div style="background: var(--gray-100); padding: 8px 16px; border-radius: 20px; display: inline-block; font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 16px;">
+                                CHO STARTUP & SME
+                            </div>
+                            <h4 style="font-size: 24px; font-weight: 800; margin-bottom: 12px;">JoyAudit Lite</h4>
+                            <div style="font-size: 40px; font-weight: 800; color: var(--primary-orange); margin-bottom: 8px;">
+                                29tr
+                                <span style="font-size: 16px; color: var(--gray-500); font-weight: 500;">/lần</span>
+                            </div>
+                            <p style="font-size: 13px; color: var(--gray-600); margin-bottom: 24px;">Dành cho doanh nghiệp 20-200 nhân viên</p>
+                            <ul style="list-style: none; padding: 0; margin: 0 0 24px 0;">
+                                <li style="padding: 8px 0; font-size: 14px; color: var(--gray-700);">✅ Survey 40 câu hỏi chuẩn</li>
+                                <li style="padding: 8px 0; font-size: 14px; color: var(--gray-700);">✅ Báo cáo 15 trang</li>
+                                <li style="padding: 8px 0; font-size: 14px; color: var(--gray-700);">✅ JoyScore & 6 trụ cột</li>
+                                <li style="padding: 8px 0; font-size: 14px; color: var(--gray-700);">✅ Badge "Verified by JoyWork"</li>
+                                <li style="padding: 8px 0; font-size: 14px; color: var(--gray-400);">❌ Không có Focus Group</li>
+                            </ul>
+                            <button class="btn btn-secondary" style="width: 100%; padding: 14px;">Đăng ký tư vấn</button>
+                        </div>
+                        
+                        <div style="background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%); color: white; padding: 32px; border-radius: 16px; position: relative;">
+                            <div style="position: absolute; top: 16px; right: 16px; background: white; color: var(--primary-orange); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;">
+                                PHỔ BIẾN NHẤT
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; display: inline-block; font-size: 12px; font-weight: 600; margin-bottom: 16px;">
+                                CHO DOANH NGHIỆP LỚN
+                            </div>
+                            <h4 style="font-size: 24px; font-weight: 800; margin-bottom: 12px;">JoyAudit Full</h4>
+                            <div style="font-size: 40px; font-weight: 800; margin-bottom: 8px;">
+                                69tr
+                                <span style="font-size: 16px; opacity: 0.8; font-weight: 500;">/lần</span>
+                            </div>
+                            <p style="font-size: 13px; opacity: 0.9; margin-bottom: 24px;">Dành cho doanh nghiệp 200+ nhân viên</p>
+                            <ul style="list-style: none; padding: 0; margin: 0 0 24px 0;">
+                                <li style="padding: 8px 0; font-size: 14px;">✅ Survey 40 câu + 10 câu custom</li>
+                                <li style="padding: 8px 0; font-size: 14px;">✅ Báo cáo 40 trang chi tiết</li>
+                                <li style="padding: 8px 0; font-size: 14px;">✅ JoyScore + Benchmark ngành</li>
+                                <li style="padding: 8px 0; font-size: 14px;">✅ 2 buổi Focus Group (180 phút)</li>
+                                <li style="padding: 8px 0; font-size: 14px;">✅ Roadmap cải thiện 90 ngày</li>
+                                <li style="padding: 8px 0; font-size: 14px;">✅ 1 buổi coaching cho C-level</li>
+                                <li style="padding: 8px 0; font-size: 14px;">✅ Feature trên JoyShow</li>
+                            </ul>
+                            <button class="btn" style="width: 100%; padding: 14px; background: white; color: var(--primary-orange); font-weight: 700;">Đăng ký ngay</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Philosophy -->
+                <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 48px; border-radius: 16px; text-align: center;">
+                    <h3 style="font-size: 28px; font-weight: 800; margin-bottom: 20px; color: white;">
+                        🌱 Triết lý của JoyAudit
+                    </h3>
+                    <p style="font-size: 18px; line-height: 1.8; max-width: 800px; margin: 0 auto 24px; opacity: 0.9;">
+                        "JoyAudit không phán xét doanh nghiệp.<br>
+                        JoyAudit giúp họ nhìn rõ chính mình — để phát triển, không để được khen."
+                    </p>
+                    <p style="font-size: 15px; opacity: 0.7; max-width: 700px; margin: 0 auto;">
+                        Kiểm định không phải là cuộc thi. Đó là tấm gương văn hóa,<br>
+                        nơi mỗi doanh nghiệp nhìn lại hành trình tử tế của chính mình.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Galaxy Modal -->
+    <div class="modal" id="galaxyModal">
+        <div class="modal-content" style="max-width: 100%; max-height: 100%; margin: 0; border-radius: 0;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div>
+                    <h3 style="color: white; margin-bottom: 4px;">🌌 Trust Galaxy - Vũ Trụ Niềm Tin Doanh Nghiệp</h3>
+                    <p style="font-size: 13px; color: rgba(255,255,255,0.7); margin: 0;">Khám phá 15 doanh nghiệp tử tế nhất Việt Nam</p>
+                </div>
+                <button class="modal-close" onclick="closeGalaxy()" style="background: rgba(255,255,255,0.1); color: white;">✕</button>
+            </div>
+            <div style="display: flex; height: calc(100vh - 88px);">
+                <!-- Sidebar -->
+                <div style="width: 300px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 24px; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.1);">
+                    <div style="margin-bottom: 24px;">
+                        <h4 style="color: white; font-size: 16px; margin-bottom: 16px;">🎯 Lọc theo ngành</h4>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <button class="filter-btn active" onclick="filterGalaxy('all')" style="background: rgba(249, 115, 22, 0.2); color: white; border-color: var(--primary-orange);">Tất cả (15)</button>
+                            <button class="filter-btn" onclick="filterGalaxy('tech')" style="background: rgba(255,255,255,0.05); color: white; border-color: rgba(255,255,255,0.2);">Công nghệ (5)</button>
+                            <button class="filter-btn" onclick="filterGalaxy('ecommerce')" style="background: rgba(255,255,255,0.05); color: white; border-color: rgba(255,255,255,0.2);">E-commerce (3)</button>
+                            <button class="filter-btn" onclick="filterGalaxy('edtech')" style="background: rgba(255,255,255,0.05); color: white; border-color: rgba(255,255,255,0.2);">EdTech (3)</button>
+                            <button class="filter-btn" onclick="filterGalaxy('fintech')" style="background: rgba(255,255,255,0.05); color: white; border-color: rgba(255,255,255,0.2);">Fintech (2)</button>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h4 style="color: white; font-size: 16px; margin-bottom: 16px;">⭐ Lọc theo JoyScore</h4>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <button class="filter-btn" onclick="filterScore(90, 100)" style="background: rgba(255,255,255,0.05); color: white; border-color: rgba(255,255,255,0.2);">90-100 Xuất sắc (6)</button>
+                            <button class="filter-btn" onclick="filterScore(85, 89)" style="background: rgba(255,255,255,0.05); color: white; border-color: rgba(255,255,255,0.2);">85-89 Tốt (6)</button>
+                            <button class="filter-btn" onclick="filterScore(80, 84)" style="background: rgba(255,255,255,0.05); color: white; border-color: rgba(255,255,255,0.2);">80-84 Khá (3)</button>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(249, 115, 22, 0.1); border: 1px solid rgba(249, 115, 22, 0.3); padding: 16px; border-radius: 12px;">
+                        <h4 style="color: var(--primary-orange); font-size: 14px; margin-bottom: 8px;">💡 Mẹo</h4>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 13px; line-height: 1.6;">
+                            • Click vào hành tinh để xem chi tiết<br>
+                            • Kích thước = Quy mô công ty<br>
+                            • Độ sáng = JoyScore<br>
+                            • Màu sắc = Ngành nghề
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Main Galaxy -->
+                <div style="flex: 1; position: relative; background: linear-gradient(135deg, #000000 0%, #0a0a1a 100%);">
+                    <div id="galaxyCanvas" style="width: 100%; height: 100%; position: relative; overflow: hidden;"></div>
+                    
+                    <!-- Company Info Card -->
+                    <div id="companyInfoCard" style="position: absolute; top: 24px; right: 24px; width: 320px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 16px; padding: 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); display: none; z-index: 100;">
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                            <div id="cardLogo" style="width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 24px;">F</div>
+                            <div>
+                                <h3 id="cardName" style="font-size: 18px; font-weight: 800; margin-bottom: 4px;">FPT Software</h3>
+                                <p id="cardIndustry" style="font-size: 13px; color: var(--gray-600); margin: 0;">Công nghệ</p>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+                            <div style="background: var(--gray-50); padding: 12px; border-radius: 8px; text-align: center;">
+                                <div id="cardScore" style="font-size: 28px; font-weight: 800; color: var(--primary-orange);">96</div>
+                                <div style="font-size: 11px; color: var(--gray-500);">JoyScore</div>
+                            </div>
+                            <div style="background: var(--gray-50); padding: 12px; border-radius: 8px; text-align: center;">
+                                <div id="cardEmployees" style="font-size: 28px; font-weight: 800; color: var(--primary-orange);">15K+</div>
+                                <div style="font-size: 11px; color: var(--gray-500);">Nhân viên</div>
+                            </div>
+                        </div>
+                        <p id="cardTagline" style="font-size: 13px; color: var(--gray-700); line-height: 1.6; margin-bottom: 16px;">Dẫn đầu trong chuyển đổi số</p>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="openCompanyFromCard()">Xem chi tiết →</button>
+                    </div>
+                    
+                    <!-- Stats Panel -->
+                    <div style="position: absolute; bottom: 24px; left: 24px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 12px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); min-width: 300px;">
+                        <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--gray-900);">📊 Thống kê Trust Galaxy</h4>
+                        <div style="display: flex; gap: 24px;">
+                            <div>
+                                <div style="font-size: 24px; font-weight: 800; color: var(--primary-orange);">15</div>
+                                <div style="font-size: 12px; color: var(--gray-600);">Doanh nghiệp</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 24px; font-weight: 800; color: var(--primary-orange);">88.4</div>
+                                <div style="font-size: 12px; color: var(--gray-600);">JoyScore TB</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 24px; font-weight: 800; color: var(--primary-orange);">18K+</div>
+                                <div style="font-size: 12px; color: var(--gray-600);">Nhân viên</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Company data với công ty nhỏ
+        const companies = [
+            { id: 1, name: 'FPT Software', short: 'F', score: 96, industry: 'Công nghệ', employees: '15K+', tagline: 'Dẫn đầu trong chuyển đổi số và phát triển phần mềm', size: 'large', category: 'tech' },
+            { id: 2, name: 'Tiki', short: 'T', score: 94, industry: 'E-commerce', employees: '2K+', tagline: 'Tạo trải nghiệm mua sắm tốt nhất Việt Nam', size: 'large', category: 'ecommerce' },
+            { id: 3, name: 'Base.vn', short: 'B', score: 91, industry: 'HRTech', employees: '120', tagline: 'Giải pháp quản lý nhân sự toàn diện', size: 'medium', category: 'tech' },
+            { id: 4, name: 'Haravan', short: 'H', score: 89, industry: 'E-commerce SaaS', employees: '85', tagline: 'Nền tảng quản lý bán hàng đa kênh', size: 'medium', category: 'ecommerce' },
+            { id: 5, name: 'Clevai', short: 'C', score: 87, industry: 'EdTech', employees: '45', tagline: 'Cá nhân hóa giáo dục với AI', size: 'small', category: 'edtech' },
+            { id: 6, name: 'Anfin', short: 'A', score: 85, industry: 'Fintech', employees: '32', tagline: 'Giải pháp tài chính cho doanh nghiệp SME', size: 'small', category: 'fintech' },
+            { id: 7, name: 'Kamereo', short: 'K', score: 88, industry: 'F&B Tech', employees: '95', tagline: 'Nền tảng cung ứng thực phẩm B2B', size: 'medium', category: 'tech' },
+            { id: 8, name: 'Manabie', short: 'M', score: 86, industry: 'EdTech', employees: '68', tagline: 'Học tập thích ứng cho học sinh', size: 'small', category: 'edtech' },
+            { id: 9, name: 'Homebase', short: 'H', score: 84, industry: 'PropTech', employees: '52', tagline: 'Nền tảng cho thuê nhà thông minh', size: 'small', category: 'tech' },
+            { id: 10, name: 'Bizfly', short: 'B', score: 90, industry: 'Cloud', employees: '150', tagline: 'Dịch vụ Cloud Made in Vietnam', size: 'medium', category: 'tech' },
+            { id: 11, name: 'Got It', short: 'G', score: 83, industry: 'AI/ML', employees: '78', tagline: 'Công nghệ AI cho doanh nghiệp', size: 'small', category: 'tech' },
+            { id: 12, name: 'Amanotes', short: 'A', score: 92, industry: 'Gaming', employees: '180', tagline: 'Game âm nhạc hàng đầu thế giới', size: 'medium', category: 'tech' },
+            { id: 13, name: 'KiotViet', short: 'K', score: 88, industry: 'Retail Tech', employees: '220', tagline: 'Phần mềm quản lý bán hàng #1 VN', size: 'medium', category: 'tech' },
+            { id: 14, name: 'Teky', short: 'T', score: 81, industry: 'EdTech', employees: '42', tagline: 'Dạy lập trình cho trẻ em', size: 'small', category: 'edtech' },
+            { id: 15, name: 'Appota', short: 'A', score: 87, industry: 'Gaming', employees: '165', tagline: 'Nền tảng phát hành game Việt Nam', size: 'medium', category: 'tech' }
+        ];
+
+        let currentCompanyCard = null;
+
+        // Current test state
+        let currentQuestion = 0;
+        const answers = [];
+
+        const questions = [
+            {
+                question: "Điều gì quan trọng nhất với bạn trong công việc?",
+                options: [
+                    { text: "Cơ hội học hỏi và phát triển bản thân", value: "growth" },
+                    { text: "Môi trường đồng nghiệp thân thiện, hỗ trợ nhau", value: "teamwork" },
+                    { text: "Sự công bằng và minh bạch trong quản lý", value: "transparency" },
+                    { text: "Tác động tích cực đến xã hội", value: "impact" }
+                ]
+            },
+            {
+                question: "Bạn cảm thấy năng lượng nhất khi nào?",
+                options: [
+                    { text: "Khi giải quyết được vấn đề khó", value: "challenge" },
+                    { text: "Khi làm việc với team gắn kết", value: "teamwork" },
+                    { text: "Khi được tự do sáng tạo", value: "creativity" },
+                    { text: "Khi khách hàng hài lòng với sản phẩm", value: "customer" }
+                ]
+            },
+            {
+                question: "Phong cách lãnh đạo nào bạn thích nhất?",
+                options: [
+                    { text: "Coaching - hướng dẫn và phát triển nhân viên", value: "coaching" },
+                    { text: "Democratic - lắng nghe và quyết định cùng team", value: "democratic" },
+                    { text: "Visionary - truyền cảm hứng với tầm nhìn lớn", value: "visionary" },
+                    { text: "Servant - phục vụ và hỗ trợ team", value: "servant" }
+                ]
+            },
+            {
+                question: "Bạn đánh giá cao điều gì ở đồng nghiệp?",
+                options: [
+                    { text: "Chuyên môn giỏi, sẵn sàng chia sẻ", value: "expertise" },
+                    { text: "Nhiệt tình, luôn sẵn lòng giúp đỡ", value: "helpful" },
+                    { text: "Trung thực, đáng tin cậy", value: "honesty" },
+                    { text: "Sáng tạo, dám thử nghiệm điều mới", value: "innovation" }
+                ]
+            },
+            {
+                question: "Công ty lý tưởng của bạn là?",
+                options: [
+                    { text: "Đầu tư mạnh vào đào tạo và phát triển", value: "development" },
+                    { text: "Văn hóa cởi mở, khuyến khích chia sẻ", value: "openness" },
+                    { text: "Có trách nhiệm với cộng đồng và môi trường", value: "responsibility" },
+                    { text: "Lắng nghe và tôn trọng ý kiến nhân viên", value: "respect" }
+                ]
+            }
+        ];
+
+        // Blog posts data
+        const blogPosts = {
+            'ceo-vision': {
+                title: 'CEO Hoàng Nam Tiến: "Văn hóa là nền tảng của mọi thành công"',
+                category: 'CEO CHIA SẺ',
+                image: '🎯',
+                content: `
+                    <div class="blog-detail-image">🎯</div>
+                    <div class="blog-detail-content">
+                        <p>"Khi tôi nhìn lại 15 năm xây dựng FPT Software, tôi nhận ra rằng những thành công lớn nhất của chúng tôi không đến từ công nghệ, mà đến từ con người."</p>
+                        
+                        <h3>Văn hóa - Lợi thế cạnh tranh không thể sao chép</h3>
+                        <p>Công nghệ có thể học, sản phẩm có thể làm lại, nhưng văn hóa là điều duy nhất không thể sao chép. Văn hóa là cách chúng ta đối xử với nhau mỗi ngày, là cách chúng ta đưa ra quyết định trong những lúc khó khăn.</p>
+                        
+                        <p>Tại FPT, chúng tôi tin rằng mỗi nhân viên đều xứng đáng được:</p>
+                        <p><strong>✓ Tôn trọng:</strong> Không phân biệt chức vụ, mọi ý kiến đều được lắng nghe</p>
+                        <p><strong>✓ Phát triển:</strong> Đầu tư 50 tỷ/năm cho đào tạo và phát triển năng lực</p>
+                        <p><strong>✓ Công bằng:</strong> Cơ hội thăng tiến dựa trên năng lực, không phải thâm niên</p>
+                        <p><strong>✓ Hạnh phúc:</strong> Môi trường làm việc lành mạnh, cân bằng cuộc sống</p>
+                        
+                        <h3>Tầm nhìn 2030</h3>
+                        <p>Trong 5 năm tới, chúng tôi cam kết:</p>
+                        <p>• Trở thành "Best Place to Work in Asia"<br>
+                        • Mở rộng ra 10 quốc gia trong khu vực<br>
+                        • 100% nhân viên được đào tạo kỹ năng mới mỗi năm<br>
+                        • Duy trì JoyScore trên 95 điểm</p>
+                        
+                        <p><em>"Tôi tin rằng, khi nhân viên hạnh phúc, họ sẽ tạo ra những sản phẩm tuyệt vời. Và khi sản phẩm tuyệt vời, khách hàng sẽ thành công. Đó là vòng tròn tích cực mà chúng tôi đang xây dựng."</em></p>
+                    </div>
+                `
+            },
+            'employee-story': {
+                title: 'Từ Intern đến Tech Lead: Hành trình 3 năm của Trung Kiên',
+                category: 'EMPLOYEE STORY',
+                image: '✨',
+                content: `
+                    <div class="blog-detail-image">✨</div>
+                    <div class="blog-detail-content">
+                        <p>"Tôi nhớ như in ngày đầu tiên bước vào FPT - một cậu sinh viên mới ra trường, không biết gì về thế giới doanh nghiệp. Hôm nay, tôi đang lead một team 8 engineers và ownership 2 products lớn."</p>
+                        
+                        <h3>Năm 1: Junior Backend Engineer - Học hỏi từ số 0</h3>
+                        <p>Những tháng đầu thật sự áp lực. Tôi phải học Java, Spring Boot, Docker, Kubernetes... tất cả cùng lúc. Nhưng điều đặc biệt là tôi được assign một mentor - anh Tuấn, Senior Engineer với 10 năm kinh nghiệm.</p>
+                        
+                        <p>Anh Tuấn không chỉ dạy tôi code, mà còn dạy tôi cách tư duy như một engineer thực thụ. Mỗi tuần chúng tôi có 1 buổi 1-1, anh review code của tôi từng dòng, giải thích tại sao nên làm theo cách này thay vì cách kia.</p>
+                        
+                        <h3>Năm 2: Mid-level - Bắt đầu lead</h3>
+                        <p>Sau 1 năm, tôi được promote lên Mid-level và bắt đầu lead 1 feature team nhỏ. Đây là lúc tôi học được nhiều nhất về leadership và teamwork.</p>
+                        
+                        <p>Công ty cũng sponsor cho tôi đi onsite Nhật Bản 3 tháng. Trải nghiệm làm việc với client trực tiếp, hiểu văn hóa làm việc quốc tế là bài học vô giá.</p>
+                        
+                        <h3>Năm 3: Tech Lead - Từ coder đến leader</h3>
+                        <p>Việc trở thành Tech Lead không chỉ là về technical skills. Tôi phải học cách:</p>
+                        <p>• Thiết kế kiến trúc hệ thống scalable<br>
+                        • Mentor và phát triển junior members<br>
+                        • Communicate với stakeholders<br>
+                        • Make tough decisions khi cần thiết</p>
+                        
+                        <p><strong>Bí quyết thành công?</strong> Không phải tài năng hay may mắn. Đó là môi trường. FPT tạo cho tôi cơ hội, mentorship, và sự tin tưởng. Họ đầu tư vào tôi khi tôi chưa prove được gì.</p>
+                        
+                        <p><em>"Nếu bạn muốn phát triển nhanh, hãy tìm một nơi sẵn sàng đầu tư vào bạn. Một nơi nhìn thấy tiềm năng chứ không chỉ nhìn CV."</em></p>
+                    </div>
+                `
+            },
+            'team-building': {
+                title: 'Team Building Đà Lạt: Khi công việc và niềm vui hòa quyện',
+                category: 'CULTURE MOMENT',
+                image: '🎉',
+                content: `
+                    <div class="blog-detail-image">🎉</div>
+                    <div class="blog-detail-content">
+                        <p>3 ngày 2 đêm tại Đà Lạt không chỉ là một chuyến du lịch thông thường. Đó là hành trình để 200 anh chị em FPT thực sự hiểu nhau hơn, gắn kết hơn.</p>
+                        
+                        <h3>Ngày 1: Khởi động với Team Games</h3>
+                        <p>Sáng sớm, chúng tôi được chia thành 10 team, mỗi team 20 người từ các phòng ban khác nhau. Challenge đầu tiên: xây dựng một "cỗ máy domino" hoạt động được trong 30 phút.</p>
+                        
+                        <p>Nghe đơn giản nhưng thực tế rất khó! Cần phải có người thiết kế, người thực hiện, người test... Đây là lúc chúng tôi thấy được tầm quan trọng của collaboration và communication.</p>
+                        
+                        <p>Chiều là workshop "Effective Communication" do chuyên gia từ Singapore dẫn dắt. Chúng tôi học cách lắng nghe tích cực, cách đưa ra feedback mang tính xây dựng.</p>
+                        
+                        <h3>Ngày 2: Amazing Race Đà Lạt</h3>
+                        <p>Đây là hoạt động được mong chờ nhất! 10 teams phải hoàn thành 8 challenges khắp Đà Lạt:</p>
+                        <p>• Tìm kiếm bảo vật tại Dinh Bảo Đại<br>
+                        • Thử thách ẩm thực tại chợ Đà Lạt<br>
+                        • Photo challenge tại thác Datanla<br>
+                        • Puzzle challenge tại Crazy House</p>
+                        
+                        <p>Team của tôi không thắng, nhưng chúng tôi có được những khoảnh khắc đáng nhớ nhất. Anh Product Manager giúp chị Designer vượt qua nỗi sợ độ cao. Team leader gánh đồ cho các bạn nữ khi leo dốc.</p>
+                        
+                        <h3>Ngày 3: Hoạt động từ thiện</h3>
+                        <p>Buổi sáng cuối cùng, chúng tôi đến thăm trường tiểu học vùng cao. FPT trao tặng 200 triệu đồng học bổng cho 50 em học sinh nghèo hiếu học.</p>
+                        
+                        <p>Nhìn ánh mắt của các em, tôi hiểu tại sao FPT luôn nhấn mạnh về "Trách nhiệm xã hội". Thành công không chỉ đo bằng doanh thu, mà còn bằng tác động tích cực đến cộng đồng.</p>
+                        
+                        <p><em>"Chuyến đi này làm tôi nhận ra: Đồng nghiệp không chỉ là người cùng làm việc. Họ là những người cùng chia sẻ giá trị, cùng xây dựng điều tốt đẹp."</em> - Minh Anh, HR Manager</p>
+                    </div>
+                `
+            },
+            'office-tour': {
+                title: 'Bên trong văn phòng FPT: Nơi sáng tạo không giới hạn',
+                category: 'BEHIND THE SCENES',
+                image: '🏢',
+                content: `
+                    <div class="blog-detail-image">🏢</div>
+                    <div class="blog-detail-content">
+                        <p>Bạn đã bao giờ tò mò không gian làm việc của một công ty công nghệ hàng đầu trông như thế nào? Hãy cùng tôi tour qua văn phòng FPT Software Cầu Giấy!</p>
+                        
+                        <h3>Reception: Ấn tượng đầu tiên</h3>
+                        <p>Bước vào lobby, bạn sẽ thấy bức tường "Wall of Fame" - nơi trưng bày các giải thưởng, dự án tiêu biểu, và hình ảnh những khoảnh khắc đáng nhớ của công ty.</p>
+                        
+                        <p>Phía bên phải là "Innovation Corner" - không gian trưng bày các sản phẩm, công nghệ mới nhất mà FPT đang nghiên cứu: AI, Blockchain, IoT...</p>
+                        
+                        <h3>Open Workspace: 500+ chỗ ngồi linh hoạt</h3>
+                        <p>Không có chỗ ngồi cố định! Mỗi sáng, bạn có thể chọn ngồi ở đâu tùy thích. Muốn ngồi gần cửa sổ? Hay thích góc yên tĩnh? Hay cần ngồi gần team để brainstorm?</p>
+                        
+                        <p>Mỗi bàn đều có:</p>
+                        <p>• Màn hình 27 inch<br>
+                        • Bàn đứng - ngồi điều chỉnh điện<br>
+                        • Ghế ergonomic Herman Miller<br>
+                        • Sạc không dây, đầy đủ cổng kết nối</p>
+                        
+                        <h3>Coffee Bar: Năng lượng cho cả ngày</h3>
+                        <p>Miễn phí 100%! Espresso, Cappuccino, Latte... Barista chuyên nghiệp pha chế từ 7:30 AM đến 5:00 PM.</p>
+                        
+                        <p>Không chỉ coffee, còn có trà, nước ép tươi, smoothie, và đủ loại snack healthy. Đây cũng là nơi mọi người "bắt chuyện" và networking tự nhiên nhất.</p>
+                        
+                        <h3>Gaming Zone: Work hard, play harder</h3>
+                        <p>PS5, Nintendo Switch, Xbox Series X, bàn bi-a, bàn bóng bàn, bóng đá mini... Từ 12h-13h30 và sau 17h30, không gian này luôn sôi động.</p>
+                        
+                        <p>Mỗi quý có tournament lớn. Quý vừa rồi là FIFA 24 Championship với giải nhất 10 triệu đồng!</p>
+                        
+                        <h3>Gym & Yoga Studio</h3>
+                        <p>Trang bị đầy đủ: Treadmill, bike, rowing machine, free weights, TRX... Có PT hướng dẫn miễn phí 3 buổi/tuần.</p>
+                        
+                        <p>Phòng yoga có lớp vào 6:00 AM (trước giờ làm) và 18:00 PM (sau giờ làm). Instructor chuyên nghiệp, không mất phí.</p>
+                        
+                        <h3>Quiet Rooms: Khi cần focus tuyệt đối</h3>
+                        <p>10 phòng nhỏ, mỗi phòng 1-2 người, cách âm hoàn toàn. Đặt lịch qua app, tối đa 2 tiếng/lần. Dành cho những lúc cần deep work hoặc call quan trọng.</p>
+                        
+                        <h3>Creative Labs: Không gian cho innovation</h3>
+                        <p>Phòng brainstorm với whiteboard 360 độ, màn hình cảm ứng lớn, post-it không giới hạn. Đây là nơi những ý tưởng "điên rồ" nhất được khuyến khích!</p>
+                        
+                        <p><em>"Văn phòng không chỉ là nơi làm việc. Đó là nơi chúng tôi sống, sáng tạo, và cảm thấy mình là một phần của điều gì đó lớn lao hơn."</em></p>
+                    </div>
+                `
+            },
+            'meeting-culture': {
+                title: 'Một buổi Daily Scrum thực tế: Văn hóa làm việc nhìn từ bên trong',
+                category: 'BEHIND THE SCENES',
+                image: '💬',
+                content: `
+                    <div class="blog-detail-image">💬</div>
+                    <div class="blog-detail-content">
+                        <p>8:45 AM, team Product Engineering tập trung tại meeting room "Innovation". 15 phút để đồng bộ, giải quyết vấn đề, và bắt đầu ngày mới đầy năng lượng.</p>
+                        
+                        <h3>8:45 - Check-in và Energy</h3>
+                        <p>Scrum Master An mở đầu: "Good morning team! Ai cần coffee nữa không?"</p>
+                        
+                        <p>Không khí rất thoải mái. Mọi người vừa uống coffee vừa chào hỏi. Không có "ông anh chị em", mọi người gọi nhau bằng tên, kể cả junior gọi senior hay manager.</p>
+                        
+                        <h3>8:48 - Round 1: What I did yesterday</h3>
+                        <p>Tuấn (Tech Lead) bắt đầu: "Hôm qua em merge được 3 PRs, fix xong bug #1234, và review code cho Minh. Hôm nay em sẽ bắt đầu feature authentication mới."</p>
+                        
+                        <p>Không ai đọc từ notes. Mọi người nói ngắn gọn, đi thẳng vào vấn đề. 1-2 câu thôi, không lan man.</p>
+                        
+                        <h3>8:52 - Round 2: What I'll do today</h3>
+                        <p>Linh (Backend Engineer): "Em sẽ implement API cho payment gateway. Dự kiến xong trước 3 PM để QA test được."</p>
+                        
+                        <p>Product Owner gật đầu: "Perfect! Nhớ check với team Frontend về response format nhé."</p>
+                        
+                        <h3>8:55 - Round 3: Blockers</h3>
+                        <p>Đây là phần quan trọng nhất! Minh (Junior Developer) lên tiếng:</p>
+                        
+                        <p>"Em đang bị block ở phần integrate với third-party API. Document của họ không rõ lắm, em đã stuck 2 giờ rồi."</p>
+                        
+                        <p>Tuấn ngay lập tức: "Ok, sau meeting 10 phút anh pair với em nhé. Anh đã làm qua API đó rồi."</p>
+                        
+                        <p>Không có ai blame. Không có "sao em không tự research". Chỉ có support và giải pháp.</p>
+                        
+                        <h3>9:00 - Problem Solving</h3>
+                        <p>An (Scrum Master): "Team mình có gặp issue gì về process không?"</p>
+                        
+                        <p>Hương (QA): "Em thấy một số PRs được merge mà chưa có sufficient tests. Có thể mình nên add thêm rule về test coverage không?"</p>
+                        
+                        <p>Team discussion 3 phút, quyết định: Từ sprint sau, minimum 80% test coverage mới được merge.</p>
+                        
+                        <h3>9:05 - Wrap up</h3>
+                        <p>Product Owner: "Thanks team! Hôm nay chúng ta on track cho sprint goal. Keep up the good work!"</p>
+                        
+                        <h3>Sau meeting: Pair Programming</h3>
+                        <p>Tuấn ngồi cạnh Minh, mở laptop: "Ok, anh thấy em đang bị stuck ở đâu?"</p>
+                        
+                        <p>30 phút sau, Minh đã unblock và tiếp tục code. Đây là văn hóa "no one left behind" của FPT.</p>
+                        
+                        <p><strong>Những điều tôi học được từ buổi meeting này:</strong></p>
+                        <p>1. Transparency - Mọi người thẳng thắn về blockers<br>
+                        2. Collaboration - Team support nhau ngay lập tức<br>
+                        3. Respect - Không ai bị judge vì gặp khó khăn<br>
+                        4. Continuous Improvement - Luôn tìm cách làm tốt hơn</p>
+                        
+                        <p><em>"Đây không phải một buổi meeting để báo cáo sếp. Đây là không gian để team cùng nhau giải quyết vấn đề."</em></p>
+                    </div>
+                `
+            },
+            'onboarding': {
+                title: 'Tuần đầu tiên tại FPT: Từ lo lắng đến hào hứng',
+                category: 'EMPLOYEE STORY',
+                image: '👋',
+                content: `
+                    <div class="blog-detail-image">👋</div>
+                    <div class="blog-detail-content">
+                        <p>Ngày đầu tiên đi làm luôn là ngày đáng nhớ nhất. Với tôi, đó là ngày 2/1/2025 - ngày bắt đầu hành trình tại FPT Software.</p>
+                        
+                        <h3>Day 1: First Impression</h3>
+                        <p>8:30 AM, tôi đứng trước toà nhà FPT với bộ suit mới mua. Tim đập thình thịch. Liệu mình có làm được không? Liệu team có dễ tính không?</p>
+                        
+                        <p>Receptionist chào đón rất thân thiện: "Chào em Minh! Em là new joiner đúng không? Chị đã chuẩn bị badge và laptop cho em rồi. Welcome to FPT!"</p>
+                        
+                        <p>30 phút sau, tôi đã có:</p>
+                        <p>• MacBook Pro M3 Max brand new<br>
+                        • iPhone 15 Pro cho công việc<br>
+                        • Welcome kit với áo, cup, notebook FPT branded<br>
+                        • Access card và tài khoản hệ thống</p>
+                        
+                        <h3>Onboarding Session: Not Boring At All!</h3>
+                        <p>HR team tổ chức onboarding cho 15 new joiners. Không phải ngồi nghe thuyết trình nhàm chán!</p>
+                        
+                        <p>Chúng tôi được chia team chơi games, networking, và tham quan văn phòng. CEO gửi video chào mừng cá nhân hóa cho từng người.</p>
+                        
+                        <h3>Meet the Team: Anxiety Gone!</h3>
+                        <p>11:00 AM, tôi gặp team. Tech Lead Tuấn giới thiệu từng người với những "fun facts":</p>
+                        
+                        <p>"Đây là Linh, Backend Engineer của chúng ta. Linh là cao thủ cờ vua, đã từng đánh bại 3 người cùng lúc không nhìn bàn cờ!"</p>
+                        
+                        <p>Mọi người đều cười và chào hỏi thân thiện. Tôi cảm thấy... được chào đón thật sự.</p>
+                        
+                        <h3>Day 2-3: Learning Phase</h3>
+                        <p>Được assign một buddy - anh Hùng, Senior Engineer. Anh ấy dẫn tôi đi ăn trưa, giải thích codebase, và trả lời mọi câu hỏi.</p>
+                        
+                        <p>Không ai expect tôi phải code ngay. Thay vào đó, focus vào:</p>
+                        <p>• Hiểu business domain<br>
+                        • Học về tech stack<br>
+                        • Làm quen với team và process<br>
+                        • Setup development environment</p>
+                        
+                        <h3>Day 4: First Task!</h3>
+                        <p>Được assign task đầu tiên: Fix một bug nhỏ. Tôi mất cả ngày để hiểu code, debug, và tạo PR.</p>
+                        
+                        <p>Tuấn review code rất chi tiết, comment từng dòng. Nhưng tone rất constructive:</p>
+                        
+                        <p>"Cách này cũng work, nhưng nếu em làm theo cách này sẽ performance hơn. Anh để link document để em tham khảo nhé."</p>
+                        
+                        <h3>Day 5: Friday Vibes</h3>
+                        <p>Chiều thứ 6, team tổ chức "Friday Retro & Beer". Mọi người ngồi lại review tuần vừa rồi, chia sẻ learning, và plan cho tuần sau.</p>
+                        
+                        <p>Có pizza, có beer, có cả game board. Tôi được add vào group chat team, được mời join team building tháng sau.</p>
+                        
+                        <p><strong>Reflections sau tuần đầu:</strong></p>
+                        <p>• Lo lắng ban đầu là vô căn cứ<br>
+                        • Văn hóa support thực sự tồn tại, không chỉ là slogan<br>
+                        • New joiners được onboard bài bản, không bị "thả nổi"<br>
+                        • Team respect và welcome tất cả mọi người</p>
+                        
+                        <p><em>"Tuần đầu tiên này đã xóa tan mọi lo lắng của tôi. Tôi biết mình đã chọn đúng nơi để phát triển sự nghiệp."</em></p>
+                    </div>
+                `
+            }
+        };
+
+        // Initialize Galaxy
+        function initGalaxy() {
+            const canvas = document.getElementById('galaxyPreview');
+            createGalaxyStarsAndPlanets(canvas, true);
+        }
+
+        function createGalaxyStarsAndPlanets(canvas, isPreview = false) {
+            canvas.innerHTML = '';
+            
+            // Add stars
+            const starCount = isPreview ? 50 : 200;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                canvas.appendChild(star);
+            }
+
+            if (!isPreview) {
+                // Add planets for full view
+                companies.forEach((company, index) => {
+                    const planet = document.createElement('div');
+                    planet.className = 'planet';
+                    planet.setAttribute('data-company-id', index);
+                    
+                    // Size based on company size
+                    if (company.size === 'large') planet.classList.add('planet-large');
+                    else if (company.size === 'medium') planet.classList.add('planet-medium');
+                    else planet.classList.add('planet-small');
+                    
+                    // Position in orbit
+                    const angle = (index / companies.length) * Math.PI * 2;
+                    const radius = 30 + (index % 4) * 8;
+                    planet.style.left = (50 + Math.cos(angle) * radius) + '%';
+                    planet.style.top = (50 + Math.sin(angle) * radius) + '%';
+                    
+                    // Color based on score
+                    const hue = company.score >= 90 ? 20 : company.score >= 85 ? 40 : 200;
+                    planet.style.background = `linear-gradient(135deg, hsl(${hue}, 70%, 50%), hsl(${hue}, 80%, 60%))`;
+                    
+                    planet.textContent = company.short;
+                    planet.title = `${company.name} - JoyScore: ${company.score}`;
+                    
+                    // Add floating animation
+                    planet.style.animation = `float ${3 + Math.random() * 2}s ease-in-out infinite`;
+                    planet.style.animationDelay = `${Math.random() * 2}s`;
+                    
+                    canvas.appendChild(planet);
+                    
+                    // Add hover effect to show company card
+                    planet.addEventListener('mouseenter', () => {
+                        showCompanyCard(company);
+                    });
+                    
+                    planet.addEventListener('click', () => {
+                        currentCompanyCard = company;
+                    });
+                });
+                
+                // Add CSS animation for floating
+                if (!document.getElementById('floatAnimation')) {
+                    const style = document.createElement('style');
+                    style.id = 'floatAnimation';
+                    style.textContent = `
+                        @keyframes float {
+                            0%, 100% { transform: translateY(0px); }
+                            50% { transform: translateY(-10px); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+        }
+
+        // Open Galaxy Modal
+        function openGalaxyModal() {
+            const modal = document.getElementById('galaxyModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Initialize full galaxy
+            setTimeout(() => {
+                const canvas = document.getElementById('galaxyCanvas');
+                createGalaxyStarsAndPlanets(canvas, false);
+            }, 100);
+        }
+
+        // Close Galaxy Modal
+        function closeGalaxy() {
+            document.getElementById('galaxyModal').classList.remove('active');
+            document.getElementById('companyInfoCard').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show company card
+        function showCompanyCard(company) {
+            const card = document.getElementById('companyInfoCard');
+            document.getElementById('cardLogo').textContent = company.short;
+            document.getElementById('cardName').textContent = company.name;
+            document.getElementById('cardIndustry').textContent = company.industry;
+            document.getElementById('cardScore').textContent = company.score;
+            document.getElementById('cardEmployees').textContent = company.employees;
+            document.getElementById('cardTagline').textContent = company.tagline;
+            
+            card.style.display = 'block';
+            currentCompanyCard = company;
+        }
+
+        // Open company from card
+        function openCompanyFromCard() {
+            if (currentCompanyCard) {
+                closeGalaxy();
+                setTimeout(() => {
+                    openCompanyProfile(currentCompanyCard);
+                }, 300);
+            }
+        }
+
+        // Filter galaxy
+        function filterGalaxy(category) {
+            // Update active state
+            event.target.parentElement.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.style.background = 'rgba(255,255,255,0.05)';
+                btn.style.borderColor = 'rgba(255,255,255,0.2)';
+            });
+            event.target.style.background = 'rgba(249, 115, 22, 0.2)';
+            event.target.style.borderColor = 'var(--primary-orange)';
+            
+            // Filter planets
+            const canvas = document.getElementById('galaxyCanvas');
+            const planets = canvas.querySelectorAll('.planet');
+            
+            planets.forEach((planet, index) => {
+                const company = companies[index];
+                if (category === 'all' || company.category === category) {
+                    planet.style.display = 'flex';
+                    planet.style.opacity = '1';
+                } else {
+                    planet.style.opacity = '0.2';
+                    planet.style.transform = 'scale(0.8)';
+                }
+            });
+        }
+
+        // Filter by score
+        function filterScore(min, max) {
+            // Update active state
+            event.target.parentElement.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.style.background = 'rgba(255,255,255,0.05)';
+                btn.style.borderColor = 'rgba(255,255,255,0.2)';
+            });
+            event.target.style.background = 'rgba(249, 115, 22, 0.2)';
+            event.target.style.borderColor = 'var(--primary-orange)';
+            
+            // Filter planets
+            const canvas = document.getElementById('galaxyCanvas');
+            const planets = canvas.querySelectorAll('.planet');
+            
+            planets.forEach((planet, index) => {
+                const company = companies[index];
+                if (company.score >= min && company.score <= max) {
+                    planet.style.display = 'flex';
+                    planet.style.opacity = '1';
+                    planet.style.transform = 'scale(1)';
+                } else {
+                    planet.style.opacity = '0.2';
+                    planet.style.transform = 'scale(0.8)';
+                }
+            });
+        }
+
+        // Initialize rankings
+        function initRankings() {
+            const container = document.getElementById('rankingsList');
+            const sorted = [...companies].sort((a, b) => b.score - a.score).slice(0, 5);
+            
+            container.innerHTML = sorted.map((company, index) => `
+                <div style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: var(--gray-50); cursor: pointer; transition: all 0.2s; margin-bottom: 12px;" 
+                     onclick="openCompanyProfile(companies[${companies.indexOf(company)}])"
+                     onmouseover="this.style.transform='translateX(4px)'; this.style.background='var(--gray-100)'"
+                     onmouseout="this.style.transform='translateX(0)'; this.style.background='var(--gray-50)'">
+                    <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">
+                        ${index + 1}
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 14px; color: var(--gray-900);">${company.name}</div>
+                        <div style="font-size: 12px; color: var(--gray-500);">${company.industry}</div>
+                    </div>
+                    <div style="font-size: 18px; font-weight: 700; color: var(--primary-orange);">
+                        ${company.score}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize feed với đa dạng posts
+        function initFeed() {
+            const feed = document.getElementById('mainFeed');
+            const posts = [
+                {
+                    company: companies[0], // FPT
+                    type: 'achievement',
+                    text: '🎉 FPT Software vừa đạt JoyScore 96/100 - xếp hạng Top 1 ngành Công nghệ!\n\nThành công này đến từ cam kết của chúng tôi với văn hóa "Con người là trung tâm". Trong quý vừa qua, 98% nhân viên cảm thấy được tôn trọng và phát triển, với mức độ gắn kết tăng 23% so với cùng kỳ.',
+                    tags: ['JoyScore: 96', 'Thành tích', 'Văn hóa tích cực'],
+                    image: null
+                },
+                {
+                    company: companies[2], // Base.vn
+                    type: 'culture',
+                    text: '📸 Culture Moment: Workshop "Effective Communication"\n\n60 anh chị em Base.vn vừa trải qua 1 buổi chiều đầy ý nghĩa với chuyên gia từ Singapore. Chúng tôi học cách lắng nghe tích cực, cách feedback mang tính xây dựng, và quan trọng nhất - cách xây dựng môi trường làm việc psychological safety.\n\nKhi mọi người cảm thấy an toàn để chia sẻ ý kiến, innovation sẽ nảy nở! 🌱',
+                    tags: ['JoyScore: 91', 'Workshop', 'Communication', 'HRTech'],
+                    image: 'grid' // Multiple images
+                },
+                {
+                    company: companies[3], // Haravan
+                    type: 'hiring',
+                    text: '🚀 Haravan đang tìm kiếm Product Designer tài năng!\n\nBạn đam mê thiết kế sản phẩm cho doanh nghiệp? Bạn muốn làm việc trong môi trường startup năng động với culture fit score 89%?\n\nChúng tôi cần:\n✅ 2+ năm kinh nghiệm Product Design\n✅ Thành thạo Figma, user research\n✅ Mindset customer-centric\n\n💰 Salary: $1200-2000 (negotiable)\n📍 Remote-first, flexible working\n\nJoyFit match 92%? Apply ngay!',
+                    tags: ['JoyScore: 89', 'Tuyển dụng', 'Product Designer', 'Remote'],
+                    image: null
+                },
+                {
+                    company: companies[4], // Clevai
+                    type: 'employee-story',
+                    text: '✨ Câu chuyện của Thanh Hương - từ Teacher đến Product Manager\n\n"2 năm trước tôi là giáo viên tiểu học. Hôm nay tôi là Product Manager của Clevai, đang build sản phẩm giáo dục AI cho hàng triệu học sinh.\n\nĐiều đặc biệt? Clevai tin vào career transition. Họ không chỉ nhìn vào kinh nghiệm PM của tôi (0 năm lúc đó), mà nhìn vào domain knowledge và passion.\n\n6 tháng đầu được mentor intensive, học product thinking, data analysis... Hôm nay tôi lead 1 product với 500K users."\n\n💡 Background không định nghĩa tương lai. Passion và willingness to learn mới quan trọng!',
+                    tags: ['JoyScore: 87', 'Career Story', 'EdTech', 'Growth'],
+                    image: null
+                },
+                {
+                    company: companies[6], // Kamereo
+                    type: 'csr',
+                    text: '💚 Kamereo Cares: Trao 50 tấn thực phẩm tươi cho bà con vùng lũ\n\nLũ lụt miền Trung vừa qua khiến hàng ngàn gia đình mất mùa. Team Kamereo đã phối hợp với các đối tác nông nghiệp để trao tặng:\n\n🥬 20 tấn rau củ tươi\n🍚 15 tấn gạo\n🥚 10 tấn thực phẩm khô & đồ hộp\n🧃 5 tấn sữa & dinh dưỡng cho trẻ em\n\nTổng giá trị: 800 triệu đồng\n\n"Là doanh nghiệp F&B tech, chúng tôi hiểu giá trị của nguồn thực phẩm sạch. Đây là cách chúng tôi đền đáp cộng đồng." - CEO Kamereo\n\n#KamereoCares #CSR',
+                    tags: ['JoyScore: 88', 'CSR', 'Trách nhiệm xã hội', 'F&B Tech'],
+                    image: 'grid'
+                },
+                {
+                    company: companies[11], // Amanotes
+                    type: 'achievement',
+                    text: '🎮 Amanotes đạt 2 tỷ downloads toàn cầu!\n\nGames "Magic Tiles 3" và "Piano Tiles 2" của chúng tôi đã chạm mốc 2 tỷ lượt tải trên toàn thế giới! 🌍\n\nĐiều tự hào nhất? 100% team development là người Việt, làm việc tại Hà Nội và TP.HCM.\n\nBí quyết:\n🎯 Culture of Excellence - Chỉ ship những gì tốt nhất\n🎯 Player-First Mindset - Luôn lắng nghe feedback\n🎯 Innovation - Test, learn, iterate không ngừng\n\n"Made in Vietnam, loved by the world" - đó là tầm nhìn chúng tôi đang hiện thực hóa mỗi ngày!',
+                    tags: ['JoyScore: 92', 'Gaming', 'Global Success', 'Made in Vietnam'],
+                    image: null
+                },
+                {
+                    company: companies[12], // KiotViet
+                    type: 'culture',
+                    text: '🎓 KiotViet Academy: Đầu tư 5 tỷ cho đào tạo nhân viên năm 2025\n\nChúng tôi tin rằng: "Invest in people, they will invest in company".\n\nChương trình đào tạo năm nay:\n\n📚 200+ khóa học online (LinkedIn Learning, Coursera)\n🎯 12 workshops với expert quốc tế\n🚀 Leadership Program cho mid-level managers\n💻 Technical certifications (AWS, Azure, Google Cloud)\n🌏 Onsite training tại Singapore & Bangkok\n\nMỗi nhân viên có ngân sách 15 triệu/năm cho phát triển bản thân.\n\n"Nhân viên phát triển = Công ty phát triển. Đó là công thức đơn giản nhưng nhiều công ty quên mất."',
+                    tags: ['JoyScore: 88', 'Đào tạo', 'Career Development', 'Retail Tech'],
+                    image: null
+                }
+            ];
+
+            feed.innerHTML = posts.map((post, idx) => {
+                let imageHTML = '';
+                if (post.image === 'grid') {
+                    imageHTML = `
+                        <div class="post-image">
+                            <div class="post-image-grid">
+                                <div class="post-image-item">📷</div>
+                                <div class="post-image-item">🎨</div>
+                                <div class="post-image-item">💼</div>
+                                <div class="post-image-item">🎯</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <article class="post-card">
+                        <div class="post-header">
+                            <div class="post-company-logo" style="background: linear-gradient(135deg, ${getCompanyColor(idx)} 0%, ${getCompanyColorDark(idx)} 100%);" onclick="openCompanyProfile(companies[${companies.indexOf(post.company)}])">
+                                ${post.company.short}
+                            </div>
+                            <div class="post-company-info">
+                                <h4 onclick="openCompanyProfile(companies[${companies.indexOf(post.company)}])">${post.company.name}</h4>
+                                <div class="post-meta">
+                                    <span class="verified-badge">✓ Đã xác thực</span>
+                                    <span>•</span>
+                                    <span>${getTimeAgo(idx)} trước</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p class="post-text">${post.text}</p>
+                            ${imageHTML}
+                            <div class="post-tags">
+                                ${post.tags.map(tag => `<span class="tag ${tag.startsWith('Joy') ? 'primary' : ''}">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="action-btn" onclick="likePost(this)">👍 Ủng hộ (${Math.floor(Math.random() * 300 + 50)})</button>
+                            <button class="action-btn">💬 Bình luận (${Math.floor(Math.random() * 30 + 5)})</button>
+                            <button class="action-btn">🔗 Chia sẻ</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function getCompanyColor(index) {
+            const colors = ['#f97316', '#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#14b8a6'];
+            return colors[index % colors.length];
+        }
+
+        function getCompanyColorDark(index) {
+            const colors = ['#ea580c', '#2563eb', '#059669', '#7c3aed', '#d97706', '#db2777', '#0d9488'];
+            return colors[index % colors.length];
+        }
+
+        function getTimeAgo(index) {
+            const times = ['2 giờ', '5 giờ', '1 ngày', '2 ngày', '3 ngày', '1 tuần', '2 tuần'];
+            return times[index % times.length];
+        }
+
+        function likePost(btn) {
+            const current = parseInt(btn.textContent.match(/\d+/)[0]);
+            btn.innerHTML = `👍 Ủng hộ (${current + 1})`;
+            btn.style.color = 'var(--primary-orange)';
+            setTimeout(() => {
+                btn.style.color = 'var(--gray-600)';
+            }, 1000);
+        }
+
+        // Open company profile
+        function openCompanyProfile(company) {
+            const modal = document.getElementById('companyModal');
+            document.getElementById('modalCompanyName').textContent = company.name;
+            document.getElementById('profileName').textContent = company.name;
+            document.getElementById('profileTagline').textContent = company.tagline;
+            document.getElementById('profileLogo').textContent = company.short;
+            document.getElementById('profileScore').textContent = company.score;
+            document.getElementById('profileEmployees').textContent = company.employees;
+            
+            // Generate blog grid
+            const blogGrid = document.getElementById('blogGrid');
+            const blogs = [
+                { id: 'ceo-vision', title: 'CEO: "Văn hóa là nền tảng của mọi thành công"', category: 'CEO CHIA SẺ', icon: '🎯', time: '12 phút đọc' },
+                { id: 'employee-story', title: 'Từ Intern đến Tech Lead: Hành trình 3 năm', category: 'EMPLOYEE STORY', icon: '✨', time: '8 phút đọc' },
+                { id: 'team-building', title: 'Team Building Đà Lạt: Khi công việc và niềm vui hòa quyện', category: 'CULTURE MOMENT', icon: '🎉', time: '10 phút đọc' },
+                { id: 'office-tour', title: 'Bên trong văn phòng: Nơi sáng tạo không giới hạn', category: 'BEHIND THE SCENES', icon: '🏢', time: '6 phút đọc' },
+                { id: 'meeting-culture', title: 'Một buổi Daily Scrum thực tế', category: 'BEHIND THE SCENES', icon: '💬', time: '7 phút đọc' },
+                { id: 'onboarding', title: 'Tuần đầu tiên: Từ lo lắng đến hào hứng', category: 'EMPLOYEE STORY', icon: '👋', time: '9 phút đọc' }
+            ];
+
+            blogGrid.innerHTML = blogs.map(blog => `
+                <div class="blog-card" onclick="openBlog('${blog.id}')">
+                    <div class="blog-image" style="background: linear-gradient(135deg, ${getRandomGradient()});">
+                        ${blog.icon}
+                        <div class="blog-badge">${blog.time}</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-category">${blog.category}</div>
+                        <div class="blog-title">${blog.title}</div>
+                        <div class="blog-meta">
+                            <span>👁️ ${Math.floor(Math.random() * 5000 + 1000)} lượt đọc</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            switchTab(0);
+        }
+
+        function getRandomGradient() {
+            const gradients = [
+                '#f97316 0%, #fb923c 100%',
+                '#3b82f6 0%, #60a5fa 100%',
+                '#10b981 0%, #34d399 100%',
+                '#8b5cf6 0%, #a78bfa 100%',
+                '#f59e0b 0%, #fbbf24 100%',
+                '#ec4899 0%, #f472b6 100%'
+            ];
+            return gradients[Math.floor(Math.random() * gradients.length)];
+        }
+
+        // Switch tabs
+        function switchTab(index) {
+            document.querySelectorAll('.tab').forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.tab-content').forEach((content, i) => {
+                content.classList.toggle('active', i === index);
+            });
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('companyModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Open blog
+        function openBlog(blogId) {
+            const blog = blogPosts[blogId];
+            if (!blog) return;
+
+            const modal = document.getElementById('blogModal');
+            document.getElementById('blogTitle').textContent = blog.category;
+            document.getElementById('blogContent').innerHTML = blog.content;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close blog
+        function closeBlog() {
+            document.getElementById('blogModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Open JoyFit Test
+        function openJoyFit() {
+            currentQuestion = 0;
+            answers.length = 0;
+            const modal = document.getElementById('joyFitModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            renderQuestion();
+        }
+
+        // Close JoyFit
+        function closeJoyFit() {
+            document.getElementById('joyFitModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Open JoyAudit
+        function openJoyAudit() {
+            const modal = document.getElementById('joyAuditModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close JoyAudit
+        function closeJoyAudit() {
+            document.getElementById('joyAuditModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Render question
+        function renderQuestion() {
+            const container = document.getElementById('testContainer');
+            
+            if (currentQuestion >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            const progress = ((currentQuestion / questions.length) * 100);
+
+            container.innerHTML = `
+                <div class="test-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                    <div class="progress-text">Câu hỏi ${currentQuestion + 1}/${questions.length}</div>
+                </div>
+                <div class="question-card">
+                    <div class="question-number">CÂU ${currentQuestion + 1}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((opt, i) => `
+                            <div class="option" onclick="selectAnswer('${opt.value}')">
+                                ${opt.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Select answer
+        function selectAnswer(value) {
+            answers.push(value);
+            currentQuestion++;
+            setTimeout(renderQuestion, 300);
+        }
+
+        // Show results
+        function showResults() {
+            const container = document.getElementById('testContainer');
+            
+            // Calculate matches
+            const matches = companies.map(company => ({
+                company,
+                match: Math.floor(75 + Math.random() * 25)
+            })).sort((a, b) => b.match - a.match).slice(0, 6);
+
+            container.innerHTML = `
+                <div class="results-container">
+                    <h2>🎉 Kết quả JoyFit Test của bạn</h2>
+                    <div class="results-score">${matches[0].match}%</div>
+                    <p style="color: var(--gray-600); font-size: 16px; max-width: 600px; margin: 0 auto 32px;">
+                        Chúc mừng! Bạn có độ phù hợp cao với <strong>${matches[0].company.name}</strong>
+                    </p>
+                    <div class="card" style="text-align: left; max-width: 600px; margin: 0 auto 32px;">
+                        <div class="card-header">Giá trị cốt lõi của bạn</div>
+                        <div class="post-tags">
+                            <span class="tag primary">Học hỏi & Phát triển</span>
+                            <span class="tag primary">Teamwork</span>
+                            <span class="tag primary">Sáng tạo</span>
+                            <span class="tag primary">Khách hàng trung tâm</span>
+                        </div>
+                    </div>
+                    <h3 style="margin-bottom: 24px;">Top 6 công ty phù hợp nhất với bạn</h3>
+                    <div class="matches-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        ${matches.map((m, i) => `
+                            <div class="match-card" onclick="closeJoyFit(); setTimeout(() => openCompanyProfile(companies[${companies.indexOf(m.company)}]), 300)">
+                                <div class="match-score">${m.match}%</div>
+                                <div class="match-name">${m.company.name}</div>
+                                <div class="match-industry">${m.company.industry}</div>
+                                <button class="btn btn-primary" style="width: 100%; margin-top: 16px; padding: 10px;">Xem chi tiết</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-secondary" onclick="closeJoyFit()" style="margin-top: 24px;">Đóng</button>
+                </div>
+            `;
+        }
+
+        function goHome() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToFeed() {
+            document.getElementById('mainFeed').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToGalaxy() {
+            openGalaxyModal();
+        }
+
+        // Initialize
+        initGalaxy();
+        initRankings();
+        initFeed();
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
